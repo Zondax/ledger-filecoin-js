@@ -1,4 +1,7 @@
 allowBuilds:
+  # Comes in with jest 30.5; pnpm stops the install until it is listed. Its install script only
+  # builds from source on request, and the prebuilt binary is used otherwise.
+  '@parcel/watcher': false
   unrs-resolver: false
 
 # Force-resolve transitive dev dependencies above their vulnerable ranges to
