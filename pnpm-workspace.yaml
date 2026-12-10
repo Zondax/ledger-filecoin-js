@@ -1,4 +1,7 @@
 allowBuilds:
+  # Comes in with jest 30.5; pnpm stops the install until it is listed. Its install script only
+  # builds from source on request, and the prebuilt binary is used otherwise.
+  '@parcel/watcher': false
   unrs-resolver: false
 
 # Force-resolve transitive dev dependencies above their vulnerable ranges to
@@ -8,9 +11,13 @@ overrides:
   'lodash-es@<4.18.0': '^4.18.0'
   'flatted@<3.4.2': '^3.4.2'
   'minimatch@<3.1.3': '^3.1.3'
-  'minimatch@>=9.0.0 <9.0.7': '^9.0.7'
   'picomatch@<2.3.2': '^2.3.2'
   'picomatch@>=4.0.0 <4.0.4': '^4.0.4'
+  # jest 30 still asks for glob 10 and 13; the fix is in glob 14
+  'glob@<14.0.6': '^14.0.6'
+  # test-exclude (jest) and @typescript-eslint/typescript-estree 8.56 (pinned by
+  # eslint-plugin-tsdoc) ask for minimatch 10; the fix is in minimatch 11
+  'minimatch@>=9.0.0 <11.0.8': '^11.0.8'
 
 # First-party: pnpm 11+'s default 24h gate would fail CI until the tarball ages.
 minimumReleaseAgeExclude:
